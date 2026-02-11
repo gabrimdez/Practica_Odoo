@@ -1,0 +1,90 @@
+<odoo>
+
+    <!-- TREE VIEW -->
+    <record id="view_academic_project_tree" model="ir.ui.view">
+        <field name="name">academic.project.tree</field>
+        <field name="model">academic.project</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="professor_id"/>
+                <field name="progress"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_academic_project_form" model="ir.ui.view">
+        <field name="name">academic.project.form</field>
+        <field name="model">academic.project</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="professor_id"/>
+                        <field name="progress" widget="progressbar"/>
+                    </group>
+                    <notebook>
+                        <page string="Estudiantes">
+                            <field name="student_ids" widget="many2many_tags"/>
+                        </page>
+                        <page string="Tareas">
+                            <field name="task_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- KANBAN VIEW CON COLORES -->
+    <record id="view_academic_project_kanban" model="ir.ui.view">
+        <field name="name">academic.project.kanban</field>
+        <field name="model">academic.project</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="progress"/>
+                <field name="professor_id"/>
+
+                <templates>
+                    <t t-name="card">
+                        <div
+                            class="oe_kanban_card"
+                            t-att-class="
+                                record.progress.raw_value &lt;= 25 and 'bg-danger text-white' or
+                                record.progress.raw_value &lt;= 75 and 'bg-warning' or
+                                'bg-success text-white'
+                            "
+                        >
+                            <div class="o_kanban_card_header">
+                                <strong>
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+
+                            <div class="mt8">
+                                <span>Profesor:</span>
+                                <field name="professor_id"/>
+                            </div>
+
+                            <div class="mt8">
+                                <span>Progreso:</span>
+                                <field name="progress" widget="progressbar"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_academic_projects" model="ir.actions.act_window">
+        <field name="name">Proyectos Académicos</field>
+        <field name="res_model">academic.project</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+</odoo>

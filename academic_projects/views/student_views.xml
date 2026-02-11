@@ -1,0 +1,14 @@
+<odoo>
+    <record id="view_student_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.student.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Proyectos Académicos">
+                    <field name="projects_ids"/>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

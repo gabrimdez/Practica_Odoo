@@ -1,0 +1,38 @@
+<odoo>
+    <record id="view_academic_project_kanban" model="ir.ui.view">
+        <field name="name">academic.project.kanban</field>
+        <field name="model">academic.project</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="progress"/>
+                <field name="professor_id"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="
+                            oe_kanban_global_click
+                            #{'bg-danger text-white' if record.progress.raw_value &lt;= 25 else
+                              'bg-warning' if record.progress.raw_value &lt;= 75 else
+                              'bg-success text-white'}
+                        ">
+                            <strong>
+                                <field name="name"/>
+                            </strong>
+
+                            <div class="mt8">
+                                Profesor:
+                                <field name="professor_id"/>
+                            </div>
+
+                            <div class="mt8">
+                                Progreso:
+                                <field name="progress"/>%
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

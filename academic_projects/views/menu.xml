@@ -1,0 +1,22 @@
+<odoo>
+
+    <menuitem id="menu_academic_root"
+              name="Academic Projects"
+              sequence="10"/>
+
+    <menuitem id="menu_academic_projects"
+              name="Proyectos"
+              parent="menu_academic_root"
+              action="action_academic_projects"
+              sequence="10"/>
+
+    <!-- ⚠️ ESTE MENÚ SE AÑADE SOLO CUANDO EXISTA LA ACCIÓN -->
+    <!--
+    <menuitem id="menu_academic_tasks"
+              name="Tareas"
+              parent="menu_academic_root"
+              action="action_academic_tasks"
+              sequence="20"/>
+    -->
+
+</odoo>

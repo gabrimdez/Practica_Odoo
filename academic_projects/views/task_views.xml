@@ -1,0 +1,26 @@
+<odoo>
+    <record id="view_academic_task_form" model="ir.ui.view">
+        <field name="name">academic.task.form</field>
+        <field name="model">academic.task</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="project_id"/>
+                        <field name="student_id"/>
+                        <field name="deadline"/>
+                        <field name="is_done"/>
+                        <field name="grade"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_academic_tasks" model="ir.actions.act_window">
+        <field name="name">Tareas Académicas</field>
+        <field name="res_model">academic.task</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

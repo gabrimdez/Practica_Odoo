@@ -1,0 +1,81 @@
+<odoo noupdate="1">
+
+    <!-- ========================= -->
+    <!-- PROFESOR (PARTNER) -->
+    <!-- ========================= -->
+
+    <record id="partner_prof_pepe" model="res.partner">
+        <field name="name">Pepe Profesor</field>
+        <field name="email">pepe@academia.es</field>
+    </record>
+
+    <record id="user_prof_pepe" model="res.users">
+        <field name="name">Pepe Profesor</field>
+        <field name="login">pepe_prof</field>
+        <field name="email">pepe@academia.es</field>
+        <field name="partner_id" ref="partner_prof_pepe"/>
+        <field name="groups_id" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- ========================= -->
+    <!-- ESTUDIANTES -->
+    <!-- ========================= -->
+
+    <record id="student_ana" model="res.partner">
+        <field name="name">Ana García</field>
+        <field name="is_company">False</field>
+    </record>
+
+    <record id="student_luis" model="res.partner">
+        <field name="name">Luis Martínez</field>
+        <field name="is_company">False</field>
+    </record>
+
+    <record id="student_maria" model="res.partner">
+        <field name="name">María López</field>
+        <field name="is_company">False</field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- PROYECTO DEMO -->
+    <!-- ========================= -->
+
+    <record id="project_demo" model="academic.project">
+        <field name="name">Proyecto Demo</field>
+        <field name="professor_id" ref="partner_prof_pepe"/>
+        <field name="student_ids"
+               eval="[(6, 0, [
+                    ref('student_ana'),
+                    ref('student_luis'),
+                    ref('student_maria')
+               ])]"/>
+    </record>
+
+    <!-- ========================= -->
+    <!-- TAREAS DEMO -->
+    <!-- ========================= -->
+
+    <record id="task_analisis" model="academic.task">
+        <field name="name">Análisis de requisitos</field>
+        <field name="project_id" ref="project_demo"/>
+        <field name="student_id" ref="student_ana"/>
+        <field name="is_done">True</field>
+        <field name="grade">8.5</field>
+    </record>
+
+    <record id="task_diseno" model="academic.task">
+        <field name="name">Diseño de la solución</field>
+        <field name="project_id" ref="project_demo"/>
+        <field name="student_id" ref="student_luis"/>
+        <field name="is_done">False</field>
+    </record>
+
+    <record id="task_implementacion" model="academic.task">
+        <field name="name">Implementación del proyecto</field>
+        <field name="project_id" ref="project_demo"/>
+        <field name="student_id" ref="student_maria"/>
+        <field name="is_done">True</field>
+        <field name="grade">9.0</field>
+    </record>
+
+</odoo>

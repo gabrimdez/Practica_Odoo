@@ -1,0 +1,12 @@
+<odoo>
+    <record id="view_academic_project_pivot" model="ir.ui.view">
+        <field name="name">academic.project.pivot</field>
+        <field name="model">academic.project</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de Proyectos">
+                <field name="professor_id" type="row"/>
+                <field name="progress" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+</odoo>
